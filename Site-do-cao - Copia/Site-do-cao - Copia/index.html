@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4 PATAS S.O.S</title>
+    <link rel="stylesheet" href="Styles/Styles.css">
+    <link rel="shortcut icon" href="Styles/img/Logo 4 patas sos.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <header>
+        <div class="site-header">
+            <img src="Styles/img/logosite.png" alt="Logo do site">
+            <nav>
+                <a href="#home">Início</a>
+                <a href="#sobre">Quem somos</a>
+                <a href="#localizacao">Nossa Sede</a>
+                <a href="#adocao">Faça uma doação</a>
+                <a href="adote.html">Adote um amigo(a)</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CARROSSEL -->
+    <section class="hero" id="home">
+        <div class="slides">
+            <div class="slide active" style="background-image: url('Styles/img/imgAnimais/slide3.png');">
+                <div class="overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('Styles/img/imgAnimais/slide2.png');">
+                <div class="overlay"></div>
+            </div>
+            <div class="slide" style="background-image: url('Styles/img/imgAnimais/slide1.png');">
+                <div class="overlay"></div>
+            </div>
+        </div>
+
+        <button class="prev">❮</button>
+        <button class="next">❯</button>
+        <div class="dots"></div>
+    </section>
+
+    <!-- QUEM SOMOS -->
+    <section class="quem-somos" id="sobre">
+        <h2>Quem Somos</h2>
+        <div class="quem-container">
+            <p>
+                Ha 6 anos o projeto <strong>4 PATAS S.O.S</strong> vem atuando sem
+                nenhum recurso governamental ou privado, ajudando a
+                causa animal com campanhas de arrecadação de ração
+                para os animais resgatados, adocao, acompanhamento,
+                cuidados veterinarios, vacinas, vermifugações entre
+                outros.
+            </p>
+            <div class="quem-img">
+                <img src="dogquemsomos1.jpg" alt="Cachorro feliz" class="quem-foto">
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSSA SEDE -->
+    <section class="nossa-sede" id="localizacao">
+        <div class="nossa-container">
+            <h2>Nossa Sede</h2>
+            <p class="descricao">
+                Nossa sede é o coração do <strong>4 PATAS S.O.S</strong>. É aqui que cuidamos, protegemos e damos amor
+                aos animais resgatados, preparando cada um deles para encontrar um novo lar.
+            </p>
+            <p class="descricao">
+                Contamos com um espaço organizado, limpo e seguro, onde nossos animais recebem alimentação adequada,
+                cuidados veterinários e muito carinho diariamente.
+            </p>
+            <div class="info">
+                <div class="info-item">
+                    📍 <strong>Endereço:</strong> RUA DR. SERGIO JABUR MALUF N. 114 -
+                    PARQUE MARIA HELENA - SÃO PAULO-
+                    CAPITAL - CEP: 05854-100
+                </div>
+                <div class="info-item">
+                    ⏰ <strong>Contatos:</strong>
+                    <br>
+                    Sonia
+                    11 99135-152
+                    <br>
+                    Cintia
+                    11 95807-4475
+                    <br>
+                    Carol
+                    11 98654-2638
+
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOAÇÃO -->
+    <section class="doacao" id="adocao">
+        <div class="container">
+            <h2>Faça uma Doação</h2>
+            <p>
+                Sua ajuda faz toda a diferença! Com a sua doação, conseguimos oferecer alimentação, cuidados
+                veterinários e um ambiente seguro para os nossos animais resgatados.
+            </p>
+            <p>
+                Você pode contribuir com qualquer valor e ajudar a transformar a vida de um animal. ❤️🐶🐈
+            </p>
+
+            <!-- Formulário -->
+            <form class="form-doacao" onsubmit="enviarDoacao(event)">
+                <input type="text" placeholder="Seu nome" required>
+                <input type="email" placeholder="Seu e-mail" required>
+                <input type="number" placeholder="Valor da doação (R$)" min="1" required>
+                <button type="submit">Doar Agora</button>
+            </form>
+
+            <!-- Informação extra -->
+            <div class="info-doacao">
+
+                <p><strong>DADOS BANCÁRIOS PARA DOAÇÕES:</strong></p>
+                <p><strong>Nome:</strong> Associacao Alicerce do Bem</p>
+                <p><strong>CNPJ:</strong> 23.712.823.0001/45</p>
+                <p><strong>Banco:</strong> 290 (PagSeguro)</p>
+                <p><strong>Agência:</strong> 0001</p>
+                <p><strong>Conta:</strong> 01123189-1</p>
+                <p><strong>PIX/CNPJ:</strong> 23.712.823/0001-45</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function enviarDoacao(e) {
+            e.preventDefault();
+            alert("Obrigado pela sua doação! 🐾❤️\nEntraremos em contato em breve.");
+            e.target.reset();
+        }
+    </script>
+    <script src="Script/Script.js"></script>
+
+</body>
+
+</html>
