@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adote um Amigo</title>
+    <link rel="stylesheet" href="Styles/adote.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="Styles/img/favicon.ico" type="">
+</head>
+
+<body>
+    <a href="index.html" class="btn-voltar">⬅ Voltar</a>
+
+    <!-- BARRA DO ADMIN -->
+    <div class="barra-admin" id="barraAdmin">
+        <span>🔐 Modo Administrador ativo</span>
+        <div class="admin-acoes">
+            <button class="btn-adicionar-animal" onclick="abrirModalAdd()">+ Adicionar Animal</button>
+            <button class="btn-sair-admin" onclick="sairAdmin()">Sair</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- FILTRO -->
+        <aside class="filtro">
+            <h3>Filtrar</h3>
+
+            <h4>Animal</h4>
+            <label><input type="checkbox" id="cachorro"> Cães</label>
+            <label><input type="checkbox" id="gato"> Gatos</label>
+            <label><input type="checkbox" id="ave"> Aves</label>
+            <label><input type="checkbox" id="roedor"> Roedores</label>
+            <label><input type="checkbox" id="porte-grande"> Animais de Porte Grande</label>
+
+            <h4>Sexo</h4>
+            <label><input type="checkbox" id="Macho"> Macho</label>
+            <label><input type="checkbox" id="Fêmea"> Fêmea</label>
+
+            <h4>Porte</h4>
+            <label><input type="checkbox" id="Pequeno"> Pequeno</label>
+            <label><input type="checkbox" id="Médio"> Médio</label>
+            <label><input type="checkbox" id="Grande"> Grande</label>
+
+            <!-- CONTADOR -->
+            <p id="contadorAnimais" class="contador-animais"></p>
+        </aside>
+
+        <!-- CARDS -->
+        <div class="cards" id="listaCards">
+
+        </div>
+    </div>
+
+    <!-- MODAL VER ANIMAL -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="fechar" onclick="fecharModal()">✕</span>
+            <img id="modal-img" alt="Foto do animal">
+            <h2 id="modal-nome"></h2>
+            <p id="modal-idade"></p>
+            <p id="modal-sexo"></p>
+            <p id="modal-porte"></p>
+            <p id="modal-desc"></p>
+            <a href="https://wa.me/5511999999999?text=Olá,%20tenho%20interesse%20em%20adotar%20um%20animal!"
+                target="_blank" class="btn-adotar">
+                Adotar 🐾
+            </a>
+        </div>
+    </div>
+
+    <!-- MODAL LOGIN ADMIN -->
+    <div class="modal-login" id="modalLogin">
+        <div class="login-box">
+            <h3>🔐 Área do Administrador</h3>
+            <p>Digite a senha para acessar o painel</p>
+            <input type="password" id="inputSenha" placeholder="Senha"
+                onkeydown="if(event.key==='Enter') fazerLogin()">
+            <p class="erro-login" id="erroLogin">Senha incorreta. Tente novamente.</p>
+            <button class="btn-entrar" onclick="fazerLogin()">Entrar</button>
+            <br>
+            <button class="btn-cancelar" onclick="fecharLogin()">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- MODAL ADICIONAR ANIMAL -->
+    <div class="modal-add" id="modalAdd">
+        <div class="add-box">
+            <h3>Adicionar Animal</h3>
+            <div class="form-add">
+                <div class="campo">
+                    <label>Nome do animal</label>
+                    <input type="text" id="add-nome" placeholder="Ex: Thor">
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label>Tipo</label>
+                        <select id="add-animal">
+                            <option value="cachorro">Cão</option>
+                            <option value="gato">Gato</option>
+                            <option value="ave">Ave</option>
+                            <option value="roedor">Roedor</option>
+                            <option value="animal de porte grande">Animal de Porte Grande</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Sexo</label>
+                        <select id="add-sexo">
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="linha-dupla">
+                    <div class="campo">
+                        <label>Porte</label>
+                        <select id="add-porte">
+                            <option value="Pequeno">Pequeno</option>
+                            <option value="Médio">Médio</option>
+                            <option value="Grande">Grande</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label>Idade</label>
+                        <input type="text" id="add-idade" placeholder="Ex: 2 anos">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label>Descrição / Personalidade</label>
+                    <textarea id="add-desc" placeholder="Ex: Muito carinhoso e brincalhão 🐾"></textarea>
+                </div>
+
+                <div class="campo">
+                    <label>Foto do animal</label>
+                    <div class="upload-area" onclick="document.getElementById('add-foto').click()">
+                        <span id="label-foto">Clique para selecionar uma imagem</span>
+                        <small>JPG, PNG, WEBP — máx. 2 MB</small>
+                    </div>
+                    <input type="file" id="add-foto" accept="image/*"
+                        onchange="previewFoto()" style="display:none">
+                    <img class="preview-img" id="preview-img" alt="Prévia da foto">
+                </div>
+
+                <button class="btn-salvar-animal" onclick="salvarAnimal()">✅ Salvar Animal</button>
+                <button class="btn-cancelar-add" onclick="fecharModalAdd()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão admin oculto (só visível com hover longo ou atalho) -->
+    <button class="btn-admin-acesso" onclick="abrirLogin()" title="Acesso administrador">⚙</button>
+
+    <script src="Script/testeadote.js"></script>
+</body>
+
+</html>
